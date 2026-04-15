@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone 17 Pro Bootcamp</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f;
+      --card-bg: #13131a;
+      --card-hover: #1e1e2e;
+      --accent: #0a84ff;
+      --accent-purple: #bf5af2;
+      --text: #f5f5f7;
+      --text-muted: #8e8e93;
+      --radius: 16px;
+      --transition: 200ms ease;
+      /* Category colors */
+      --c-buttons: #0a84ff;
+      --c-gestures: #30d158;
+      --c-camera: #ff9f0a;
+      --c-settings: #ffd60a;
+      --c-advanced: #bf5af2;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      overflow: hidden;
+    }
+    /* dot-grid texture */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, #ffffff0d 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    /* radial glow */
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #0a84ff1a 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block;
+      background: #0a84ff22;
+      color: var(--accent);
+      border: 1px solid #0a84ff44;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.9rem 2.2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 0 0 0 #0a84ff00;
+    }
+    .hero-cta:hover {
+      background: #409cff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px #0a84ff44;
+    }
+
+    /* ── iPhone illustration ── */
+    .iphone-wrap {
+      margin-top: 3rem;
+      position: relative;
+      display: inline-block;
+    }
+    .iphone {
+      width: 160px;
+      height: 320px;
+      border: 3px solid #ffffff22;
+      border-radius: 38px;
+      background: linear-gradient(160deg, #1c1c2e, #0d0d1a);
+      position: relative;
+      box-shadow: 0 0 60px #0a84ff33, inset 0 0 20px #ffffff08;
+    }
+    .iphone-screen {
+      position: absolute;
+      inset: 10px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      overflow: hidden;
+    }
+    .iphone-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ffffff08, transparent 50%);
+    }
+    .iphone-island {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 14px;
+      background: #000;
+      border-radius: 100px;
+      z-index: 2;
+    }
+    /* Camera Control button (right side) */
+    .iphone-cc {
+      position: absolute;
+      right: -6px;
+      top: 55%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 48px;
+      background: linear-gradient(180deg, #333, #555, #333);
+      border-radius: 0 4px 4px 0;
+    }
+    /* Action button (left side, top) */
+    .iphone-action {
+      position: absolute;
+      left: -6px;
+      top: 28%;
+      width: 6px;
+      height: 28px;
+      background: linear-gradient(180deg, #444, #666, #444);
+      border-radius: 4px 0 0 4px;
+    }
+    /* Volume buttons */
+    .iphone-vol-up {
+      position: absolute;
+      left: -6px;
+      top: 40%;
+      width: 6px;
+      height: 36px;
+      background: linear-gradient(180deg, #333, #555, #333);
+      border-radius: 4px 0 0 4px;
+    }
+    .iphone-vol-down {
+      position: absolute;
+      left: -6px;
+      top: 54%;
+      width: 6px;
+      height: 36px;
+      background: linear-gradient(180deg, #333, #555, #333);
+      border-radius: 4px 0 0 4px;
+    }
+    /* Power button */
+    .iphone-power {
+      position: absolute;
+      right: -6px;
+      top: 32%;
+      width: 6px;
+      height: 44px;
+      background: linear-gradient(180deg, #333, #555, #333);
+      border-radius: 0 4px 4px 0;
+    }
+    /* ── Lessons section ── */
+    .lessons-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 4rem;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-header h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* ── Filter pills ── */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+    .filter-pill {
+      background: #1e1e2e;
+      border: 1px solid #ffffff14;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.45rem 1.1rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all var(--transition);
+      user-select: none;
+    }
+    .filter-pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 16px #0a84ff44;
+    }
+
+    /* ── Card grid ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    @media (max-width: 900px) {
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .card-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Lesson card ── */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid #ffffff0d;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition),
+                  transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      animation: fadeUp 300ms ease both;
+    }
+    .card:hover {
+      background: var(--card-hover);
+      border-color: #ffffff22;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px #00000060;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card.hidden { display: none; }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 100px;
+      width: fit-content;
+    }
+    .card-icon { font-size: 2rem; line-height: 1; }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .card-teaser {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .card-arrow {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: 0.25rem;
+    }
+
+    /* Category badge colors */
+    .badge-buttons  { background: #0a84ff22; color: var(--c-buttons);  }
+    .badge-gestures { background: #30d15822; color: var(--c-gestures); }
+    .badge-camera   { background: #ff9f0a22; color: var(--c-camera);   }
+    .badge-settings { background: #ffd60a22; color: var(--c-settings); }
+    .badge-advanced { background: #bf5af222; color: var(--c-advanced); }
+
+    .card:hover .card-arrow::after { content: " →"; }
+
+    /* ── Modal ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: #00000099;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 250ms ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal {
+      background: #16161f;
+      border: 1px solid #ffffff14;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      position: relative;
+      transform: translateY(24px) scale(0.97);
+      transition: transform 250ms ease;
+      scrollbar-width: thin;
+      scrollbar-color: #ffffff22 transparent;
+    }
+    .modal-backdrop.open .modal {
+      transform: translateY(0) scale(1);
+    }
+    @media (max-width: 560px) {
+      .modal { padding: 1.5rem; border-radius: 20px 20px 0 0; align-self: flex-end; max-height: 92vh; }
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+    }
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: #ffffff14;
+      border: none;
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+    .modal-close:hover { background: #ffffff28; }
+    .modal-badge { margin-bottom: 1rem; }
+    .modal h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .modal-summary {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.75rem;
+    }
+    .modal-steps-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    .modal-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .modal-steps li {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      font-size: 0.925rem;
+      line-height: 1.6;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background: #0a84ff22;
+      color: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .modal-tips {
+      background: #ffffff08;
+      border: 1px solid #ffffff0d;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .modal-tips h4 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--c-gestures);
+      margin-bottom: 0.6rem;
+    }
+    .modal-tips ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .modal-tips li {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .modal-tips li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--c-gestures);
+    }
+    .modal-protip {
+      background: linear-gradient(135deg, #bf5af215, #0a84ff15);
+      border: 1px solid #bf5af233;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .modal-protip strong {
+      color: var(--accent-purple);
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ── Scrollbar (WebKit) ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #ffffff22; border-radius: 3px; }
+
+    /* ── Selection color ── */
+    ::selection { background: #0a84ff44; }
+
+    /* ── Focus outline (keyboard nav) ── */
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* ── Card hover border glow ── */
+    .card:hover { box-shadow: 0 12px 40px #00000060, 0 0 0 1px #0a84ff33; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid #ffffff0a;
+    }
+    footer span { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">iPhone 17 Pro · Beginner Bootcamp</div>
+      <h1>Master Your<br><span>iPhone 17 Pro</span></h1>
+      <p>Everything you need to know — from the Action Button to ProMotion. 16 bite-sized lessons for total beginners.</p>
+      <a href="#lessons" class="hero-cta">Start Learning →</a>
+
+      <!-- iPhone illustration -->
+      <div class="iphone-wrap">
+        <div class="iphone">
+          <div class="iphone-screen">
+            <div class="iphone-island"></div>
+          </div>
+          <div class="iphone-action"></div>
+          <div class="iphone-vol-up"></div>
+          <div class="iphone-vol-down"></div>
+          <div class="iphone-power"></div>
+          <div class="iphone-cc"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- LESSONS -->
+  <section class="lessons-section" id="lessons">
+    <div class="section-header">
+      <h2>16 Lessons to Master Your iPhone</h2>
+      <p>Tap any card to dive in</p>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-pill active" data-filter="all">All</button>
+      <button class="filter-pill" data-filter="buttons">Buttons</button>
+      <button class="filter-pill" data-filter="gestures">Gestures</button>
+      <button class="filter-pill" data-filter="camera">Camera</button>
+      <button class="filter-pill" data-filter="settings">Settings</button>
+      <button class="filter-pill" data-filter="advanced">Advanced</button>
+    </div>
+
+    <!-- Card grid — populated by JS -->
+    <div class="card-grid" id="cardGrid"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>iPhone 17 Pro Bootcamp · Built for beginners · <span>16 lessons</span></p>
+  </footer>
+
+  <script>
+const LESSONS = [
+  // ── Buttons ──
+  {
+    id: 'action-button',
+    category: 'buttons',
+    icon: '🔘',
+    title: 'Action Button',
+    teaser: 'Your shortcut key — customize it for anything.',
+    content: {
+      summary: 'The Action Button on the left side of your iPhone 17 Pro replaces the old silent switch. By default it toggles silent/ring mode, but you can reprogram it to do almost anything.',
+      steps: [
+        'Find it on the <strong>left edge</strong> of your iPhone, above the volume buttons — a small oval button.',
+        'By default: <strong>press once</strong> to toggle silent mode. You\'ll feel a haptic tap and see a notification.',
+        'To customize: go to <strong>Settings → Action Button</strong> and swipe through options.',
+        'Options include: Silent Mode, Focus, Camera, Flashlight, Voice Memo, Magnifier, Shortcut, Accessibility, or any custom Shortcut.',
+        'Pick <strong>Shortcut</strong> and assign any Shortcuts automation — e.g., "Turn on Do Not Disturb for 1 hour".',
+      ],
+      tips: [
+        'Hold the Action Button (don\'t just tap) to trigger it — this prevents accidents.',
+        'If you assign it to Camera, it opens the Camera app instantly even from the Lock Screen.',
+        'You can change it any time — there\'s no "wrong" choice.',
+      ],
+      proTip: 'Power users assign the Action Button to a personal Shortcut that changes based on time of day using a Shortcuts automation.',
+    }
+  },
+  {
+    id: 'camera-control',
+    category: 'buttons',
+    icon: '📸',
+    title: 'Camera Control Button',
+    teaser: 'New on iPhone 17 Pro — your dedicated camera remote.',
+    content: {
+      summary: 'The Camera Control is a brand-new capacitive button on the right side of your iPhone 17 Pro. It\'s touch-sensitive like a trackpad, not just a click button.',
+      steps: [
+        'Find it on the <strong>right edge</strong>, below the power button — it has a subtle texture.',
+        '<strong>Single click</strong>: opens the Camera app from anywhere (even lock screen).',
+        '<strong>Click then swipe left/right</strong>: switches between camera lenses (wide, ultrawide, telephoto).',
+        '<strong>Swipe up/down</strong> (after a click): adjusts zoom level smoothly.',
+        '<strong>Hold down</strong>: starts recording video immediately.',
+        '<strong>Double-click</strong>: switches between photo and video mode.',
+      ],
+      tips: [
+        'You can use Camera Control while the phone is locked — no Face ID needed for quick shots.',
+        'It works with gloves on — the capacitive surface is very sensitive.',
+        'In third-party camera apps (like Halide), Camera Control works natively too.',
+      ],
+      proTip: 'Go to Settings → Camera → Camera Control to customize what the button controls (zoom, exposure, depth, etc.).',
+    }
+  },
+  // ── Gestures ──
+  {
+    id: 'home-switcher',
+    category: 'gestures',
+    icon: '👆',
+    title: 'Home & App Switcher',
+    teaser: 'No home button? No problem.',
+    content: {
+      summary: 'iPhone 17 Pro has no physical home button. You navigate using a swipe gesture from the bottom of the screen.',
+      steps: [
+        '<strong>Go home</strong>: Swipe up from the very bottom edge of the screen. Do it quickly.',
+        '<strong>App Switcher</strong>: Swipe up from the bottom, but pause halfway up (hold for ~0.5s) before lifting your finger. App cards appear.',
+        'In the App Switcher: <strong>swipe left/right</strong> to browse open apps.',
+        '<strong>Swipe an app card upward</strong> to close it.',
+        '<strong>Tap an app card</strong> to switch to that app.',
+        '<strong>Quick app switch</strong>: swipe left/right along the very bottom edge to flick between recent apps.',
+      ],
+      tips: [
+        'You don\'t need to close apps to save battery — iOS manages this automatically.',
+        'The bottom swipe works even when watching video fullscreen.',
+      ],
+      proTip: 'Swipe slowly left/right at the very bottom edge — this is the fastest way to switch between two apps you\'re actively using.',
+    }
+  },
+  {
+    id: 'control-center',
+    category: 'gestures',
+    icon: '🎛️',
+    title: 'Control Center',
+    teaser: 'Your shortcut panel for Wi-Fi, brightness, and more.',
+    content: {
+      summary: 'Control Center is a panel of quick settings you can access from anywhere — even the lock screen.',
+      steps: [
+        '<strong>Open</strong>: swipe down from the <strong>top-right corner</strong> of the screen (from the battery indicator area).',
+        'You\'ll see toggles for Wi-Fi, Bluetooth, Airplane Mode, AirDrop, brightness slider, volume slider, and more.',
+        '<strong>Tap a toggle</strong> to turn it on/off (e.g., turn Wi-Fi off with one tap).',
+        '<strong>Press and hold a toggle</strong> to get more options (e.g., hold Wi-Fi to see nearby networks).',
+        '<strong>Close</strong>: swipe up from the bottom or tap anywhere outside the panel.',
+        'To customize: go to <strong>Settings → Control Center</strong> and add/remove/reorder controls.',
+      ],
+      tips: [
+        'The flashlight toggle in Control Center is the fastest way to turn on your torch.',
+        'You can add a Calculator, Screen Recording, and many other tools via Settings.',
+      ],
+      proTip: 'Long-press the flashlight icon to adjust its brightness — 4 levels available.',
+    }
+  },
+  {
+    id: 'notification-center',
+    category: 'gestures',
+    icon: '🔔',
+    title: 'Notification Center',
+    teaser: 'All your alerts, in one swipe.',
+    content: {
+      summary: 'Notification Center holds all your recent notifications from every app. Pull it down to review what you missed.',
+      steps: [
+        '<strong>Open</strong>: swipe down from the <strong>top-left</strong> area of the screen (near the time display).',
+        'Scroll down to see older notifications.',
+        '<strong>Tap a notification</strong> to open the app that sent it.',
+        '<strong>Swipe left on a notification</strong> to see options: View, Manage, Clear.',
+        'Tap <strong>Manage</strong> to turn off notifications from that app or set them to "Deliver Quietly".',
+        '<strong>Clear all from an app</strong>: swipe left on the app group, then tap the X.',
+        '<strong>Close</strong>: swipe up from the bottom or press the home swipe.',
+      ],
+      tips: [
+        'Notifications are grouped by app — tap an app group to expand individual notifications.',
+        '"Deliver Quietly" sends notifications to Notification Center without making any sound or banner.',
+      ],
+      proTip: 'Go to Settings → Notifications → each app to fine-tune sounds, banners, and badges per-app.',
+    }
+  },
+  {
+    id: 'multitasking',
+    category: 'gestures',
+    icon: '🖼️',
+    title: 'Multitasking & Picture-in-Picture',
+    teaser: 'Watch video while you browse — like a pro.',
+    content: {
+      summary: 'iPhone 17 Pro supports Picture-in-Picture (PiP) so you can float a video over other apps.',
+      steps: [
+        'While watching a video (YouTube, FaceTime, Safari video), <strong>swipe up to go home</strong> — the video shrinks to a floating mini-player.',
+        '<strong>Drag the mini-player</strong> to any corner of the screen.',
+        'Tap the mini-player to see controls (play/pause, close, expand).',
+        'Tap the <strong>expand icon</strong> to return to the full-screen video.',
+        'Tap the <strong>X</strong> to close the mini-player entirely.',
+        'To <strong>hide</strong> (but keep audio playing): drag the mini-player to the left or right screen edge — it snaps to the side.',
+      ],
+      tips: [
+        'FaceTime automatically uses PiP when you navigate away.',
+        'Not all apps support PiP — YouTube requires a Premium subscription for PiP on iPhone.',
+        'Safari videos support PiP natively without any subscription.',
+      ],
+      proTip: 'You can pinch on the PiP window to resize it — three sizes are available.',
+    }
+  },
+  // ── Camera ──
+  {
+    id: 'photo-basics',
+    category: 'camera',
+    icon: '📷',
+    title: 'Photo & Video Basics',
+    teaser: 'Take stunning shots from day one.',
+    content: {
+      summary: 'The Camera app on iPhone 17 Pro is powerful but easy to start with. Here\'s what you need to know first.',
+      steps: [
+        '<strong>Open Camera</strong>: tap the Camera icon, or press the Camera Control button on the side.',
+        '<strong>Tap to focus</strong>: tap anywhere on the screen to focus on that subject. A yellow square appears.',
+        '<strong>Adjust exposure</strong>: tap to focus, then drag the <strong>sun icon</strong> up or down to brighten or darken.',
+        '<strong>Switch lenses</strong>: tap <strong>0.5x, 1x, 2x, 5x</strong> at the bottom to switch between ultrawide, wide, and telephoto.',
+        '<strong>Take a photo</strong>: press the large white circle button, or press Camera Control, or press either volume button.',
+        '<strong>Record video</strong>: swipe the mode selector to <strong>Video</strong>, then press the red record button.',
+        '<strong>Portrait mode</strong>: swipe to <strong>Portrait</strong> — blurs the background automatically.',
+      ],
+      tips: [
+        'Hold the shutter button to take a burst of photos.',
+        'Swipe up on the camera screen to reveal hidden settings like Live Photo, Flash, and Timer.',
+      ],
+      proTip: 'Lock focus AND exposure: tap and hold the subject until you see "AE/AF Lock" at the top.',
+    }
+  },
+  {
+    id: 'pro-camera',
+    category: 'camera',
+    icon: '🎬',
+    title: 'Pro Camera Controls',
+    teaser: 'Manual controls for film-quality shots.',
+    content: {
+      summary: 'iPhone 17 Pro gives you professional-level manual controls for serious photography and videography.',
+      steps: [
+        'Open Camera, swipe to <strong>Video</strong>, then tap the arrow at the top to reveal settings.',
+        '<strong>ProRes video</strong>: tap the quality badge (e.g., "HD 30") and select <strong>ProRes</strong> for maximum quality footage.',
+        'For manual photo controls, use the <strong>Pro</strong> mode (if visible) or download a third-party app like Halide.',
+        '<strong>Cinematic Mode</strong>: swipe to Cinematic — it records video with automatic focus pulls like a Hollywood camera.',
+        'In Cinematic Mode, tap a subject to lock focus on them; tap another subject to shift focus smoothly.',
+        '<strong>ProRAW photos</strong>: go to Settings → Camera → Formats → turn on Apple ProRAW. Photos will be larger but fully editable.',
+      ],
+      tips: [
+        'ProRes video files are very large — make sure you have enough storage or an external SSD.',
+        'Cinematic Mode video can be re-edited in the Photos app — you can change focus points after recording.',
+      ],
+      proTip: 'Shoot ProRAW + ProRes simultaneously for a complete professional workflow directly on your iPhone.',
+    }
+  },
+  {
+    id: 'camera-control-deep',
+    category: 'camera',
+    icon: '🎯',
+    title: 'Camera Control Deep Dive',
+    teaser: 'Unlock the full power of the side button.',
+    content: {
+      summary: 'The Camera Control button has a second layer of advanced gestures that most people never discover.',
+      steps: [
+        'Open Camera app, then <strong>single-click Camera Control</strong> to enter control mode (a toolbar appears at the bottom).',
+        '<strong>Swipe left/right on Camera Control</strong> to cycle through controls: Zoom, Exposure, Depth (Portrait), Style.',
+        'Once a control is selected, <strong>swipe up/down</strong> on Camera Control to adjust the value.',
+        '<strong>Double-click</strong> Camera Control to toggle between the last-used control and zoom.',
+        'In video mode, a <strong>light press</strong> starts recording; a second press stops it — no need to look at the screen.',
+        'In third-party apps: developers can register Camera Control as a custom trigger — check your favorite camera app\'s settings.',
+      ],
+      tips: [
+        'You can use Camera Control one-handed without looking — muscle memory builds quickly.',
+        'It works even with the screen off if you\'re in Camera app and the phone is locked.',
+      ],
+      proTip: 'Go to Settings → Camera → Camera Control → Swipe Action to change what left/right swipe controls (Zoom vs Lens vs Style).',
+    }
+  },
+  // ── Settings ──
+  {
+    id: 'wifi-bt',
+    category: 'settings',
+    icon: '📡',
+    title: 'Wi-Fi, Bluetooth & AirDrop',
+    teaser: 'Connect and share in seconds.',
+    content: {
+      summary: 'Connecting to the internet, pairing devices, and sharing files wirelessly are everyday iPhone skills.',
+      steps: [
+        '<strong>Join Wi-Fi</strong>: Settings → Wi-Fi → tap your network name → enter password → tap Join.',
+        '<strong>Forget a network</strong>: Settings → Wi-Fi → tap the ⓘ next to a network → Forget This Network.',
+        '<strong>Turn on Bluetooth</strong>: Settings → Bluetooth → toggle on → tap a device to pair.',
+        '<strong>AirDrop</strong>: open Control Center → long-press the network cluster → tap AirDrop → choose Everyone (10 min) or Contacts Only.',
+        'To <strong>receive a file via AirDrop</strong>: keep AirDrop on, wait for a pop-up notification, tap Accept.',
+        'To <strong>send via AirDrop</strong>: tap the Share icon in any app → tap AirDrop → tap the recipient\'s name.',
+      ],
+      tips: [
+        'If AirDrop isn\'t working, make sure both devices have Wi-Fi AND Bluetooth on.',
+        'Personal Hotspot (Settings → Personal Hotspot) lets you share your iPhone\'s cellular data as Wi-Fi for other devices.',
+      ],
+      proTip: 'NameDrop: hold two iPhones close together (top-to-top) to instantly share contact info using AirDrop.',
+    }
+  },
+  {
+    id: 'face-id',
+    category: 'settings',
+    icon: '🔐',
+    title: 'Face ID & Passcode',
+    teaser: 'Your face is your password.',
+    content: {
+      summary: 'Face ID uses the TrueDepth camera to recognize your face in milliseconds. It\'s more secure than a fingerprint.',
+      steps: [
+        '<strong>Set up Face ID</strong>: Settings → Face ID & Passcode → Set Up Face ID → follow the circle scan instructions.',
+        '<strong>Add an alternate appearance</strong>: same screen → Set Up an Alternate Appearance (useful if you wear glasses or different makeup).',
+        '<strong>Unlock</strong>: raise the phone or tap the screen → look at it → swipe up.',
+        'Face ID works in the <strong>dark</strong> — it uses infrared, not visible light.',
+        'Face ID works with <strong>sunglasses</strong> only if "Require Attention" is off (Settings → Face ID & Passcode → toggle off).',
+        '<strong>Disable Face ID quickly</strong>: press and hold the Side button + Volume Down for 2 seconds — switches to passcode only.',
+      ],
+      tips: [
+        'Face ID works with most face coverings — iPhone 17 Pro has improved mask detection.',
+        'Your passcode is the fallback if Face ID fails 5 times.',
+      ],
+      proTip: 'Use Face ID for App Store purchases, Apple Pay, and password autofill in Safari — no extra setup needed.',
+    }
+  },
+  {
+    id: 'battery',
+    category: 'settings',
+    icon: '🔋',
+    title: 'Battery & Performance',
+    teaser: 'Make your charge last all day.',
+    content: {
+      summary: 'iPhone 17 Pro has excellent battery life, but a few settings can extend it even further.',
+      steps: [
+        '<strong>Check battery %</strong>: Settings → Battery → toggle on Battery Percentage (also shows in status bar).',
+        '<strong>Low Power Mode</strong>: Settings → Battery → Low Power Mode. Reduces background activity and screen brightness to save charge. Or add it to Control Center.',
+        '<strong>See which apps drain battery</strong>: Settings → Battery → scroll down to see per-app usage in the last 24 hours or 10 days.',
+        '<strong>Optimized Battery Charging</strong>: Settings → Battery → Battery Health & Charging → Optimized Battery Charging — keeps charge at 80% until just before you normally unplug.',
+        '<strong>Charge with MagSafe</strong>: snap any MagSafe charger to the back center. No plugs needed.',
+        '<strong>USB-C charging</strong>: iPhone 17 Pro supports USB 3 speeds via USB-C — use the included cable for fastest charging.',
+      ],
+      tips: [
+        'Avoid leaving your iPhone at 100% on the charger all night — Optimized Charging handles this automatically.',
+        'Extreme cold dramatically reduces battery performance temporarily.',
+      ],
+      proTip: 'Settings → Battery → Battery Health shows your battery\'s capacity vs. original. Below 80% = consider battery replacement.',
+    }
+  },
+  // ── Advanced ──
+  {
+    id: 'shortcuts',
+    category: 'advanced',
+    icon: '⚡',
+    title: 'Shortcuts & Automation',
+    teaser: 'Make your iPhone do the work for you.',
+    content: {
+      summary: 'The Shortcuts app lets you chain together actions — with zero coding — to automate repetitive tasks.',
+      steps: [
+        'Open the <strong>Shortcuts app</strong> (built-in, search for it).',
+        'Tap <strong>+</strong> to create a new shortcut → tap <strong>Add Action</strong> → search for any action (e.g., "Send Message", "Set Volume", "Open App").',
+        'Chain multiple actions: each action runs in sequence when you trigger the shortcut.',
+        'Tap the shortcut name to run it. Or add it to your Home Screen, Lock Screen widgets, or assign it to the <strong>Action Button</strong>.',
+        '<strong>Automations</strong> (tab at the bottom): set shortcuts to run automatically — at a time, when you arrive somewhere, when you connect to a charger, etc.',
+        'Example automation: "When I connect to my car Bluetooth → set volume to 80% → open Maps".',
+      ],
+      tips: [
+        'The "Back Tap" feature (Settings → Accessibility → Touch → Back Tap) lets you double or triple tap the back of your iPhone to trigger a shortcut.',
+        'Siri can run any shortcut by name: "Hey Siri, run my Morning Routine".',
+      ],
+      proTip: 'Download community-made shortcuts at routinehub.co — thousands of pre-built automations are free.',
+    }
+  },
+  {
+    id: 'accessibility',
+    category: 'advanced',
+    icon: '♿',
+    title: 'Accessibility Features',
+    teaser: 'iPhone adapts to you — not the other way around.',
+    content: {
+      summary: 'iOS 18 has world-class accessibility built in. These features aren\'t just for people with disabilities — many are useful for everyone.',
+      steps: [
+        '<strong>Increase text size</strong>: Settings → Display & Brightness → Text Size → drag slider.',
+        '<strong>Bold Text</strong>: Settings → Display & Brightness → Bold Text → toggle on.',
+        '<strong>AssistiveTouch</strong>: Settings → Accessibility → Touch → AssistiveTouch → on. Adds a floating on-screen button with custom actions (useful if physical buttons are hard to reach).',
+        '<strong>Voice Control</strong>: Settings → Accessibility → Voice Control → on. Control your entire iPhone by speaking — "Tap Home", "Scroll down", "Open Safari".',
+        '<strong>Zoom</strong>: Settings → Accessibility → Zoom → on. Double-tap three fingers to zoom anywhere on screen.',
+        '<strong>Display & Text</strong>: Settings → Accessibility → Display & Text Size — increase contrast, reduce transparency, use larger fonts.',
+      ],
+      tips: [
+        'Triple-clicking the side button is an Accessibility Shortcut — assign it in Settings → Accessibility → Accessibility Shortcut.',
+        'Reduce Motion (Settings → Accessibility → Motion) makes the UI less animated and can reduce motion sickness.',
+      ],
+      proTip: 'Speak Screen (Settings → Accessibility → Spoken Content) reads any text on screen aloud — great for long articles.',
+    }
+  },
+  {
+    id: 'focus-modes',
+    category: 'advanced',
+    icon: '🎯',
+    title: 'Focus Modes',
+    teaser: 'Different modes for work, sleep, and everything in between.',
+    content: {
+      summary: 'Focus Modes let you control which notifications reach you and which apps appear on your Home Screen — based on what you\'re doing.',
+      steps: [
+        'Open <strong>Settings → Focus</strong> to see built-in modes: Do Not Disturb, Personal, Work, Sleep, Driving.',
+        'Tap a Focus → <strong>Allowed Notifications</strong>: choose which contacts and apps can break through.',
+        '<strong>Add a Focus</strong>: tap + at the top right → choose from templates or build custom.',
+        '<strong>Home Screen</strong>: each Focus can show a different Home Screen layout — go to Focus → Home Screen → Customize.',
+        '<strong>Link a Lock Screen</strong>: long-press Lock Screen → Edit → Link a Focus to change wallpaper/widgets with your Focus.',
+        '<strong>Turn on a Focus</strong>: open Control Center → long-press the Focus icon → pick a mode. Or set a schedule under Focus → Add Schedule.',
+      ],
+      tips: [
+        'Focus Filter per-app: apps like Calendar and Messages can show only work calendar or only work conversations during Work Focus.',
+        '"Focus Status" lets contacts know you\'re in a Focus mode when they message you.',
+      ],
+      proTip: 'Smart Activation (Settings → Focus → [a Focus] → Smart Activation) uses your location, time, and app usage to turn Focus on automatically.',
+    }
+  },
+  {
+    id: 'display',
+    category: 'advanced',
+    icon: '🖥️',
+    title: 'ProMotion & Display Settings',
+    teaser: '120Hz, True Tone, and Always-On — explained.',
+    content: {
+      summary: 'The iPhone 17 Pro display is the best in the industry. Here\'s what all the settings actually do.',
+      steps: [
+        '<strong>ProMotion (120Hz)</strong>: the display automatically runs at up to 120 frames per second — scrolling looks buttery smooth. It\'s on by default; no setting needed.',
+        '<strong>Always-On Display</strong>: Settings → Display & Brightness → Always On Display → on. Shows time, widgets, and notifications when locked without waking the screen.',
+        '<strong>True Tone</strong>: Settings → Display & Brightness → True Tone → on. Automatically adjusts white balance to match room lighting so the screen looks natural.',
+        '<strong>Night Shift</strong>: Settings → Display & Brightness → Night Shift. Warms the display color after sunset to reduce blue light.',
+        '<strong>Brightness</strong>: drag the slider in Settings → Display & Brightness, or use Control Center\'s brightness slider.',
+        '<strong>Auto-Brightness</strong>: Settings → Accessibility → Display & Text Size → Auto-Brightness. Uses the ambient light sensor to set brightness automatically.',
+      ],
+      tips: [
+        'Outdoor mode: in bright sunlight, the display goes up to 2000 nits automatically — much brighter than the Control Center slider allows.',
+        'Always-On Display dims and removes most content in a dark room to save battery.',
+      ],
+      proTip: 'Settings → Display & Brightness → Display Zoom: choose "Larger Text" to make everything bigger system-wide, or "Default" for more screen real estate.',
+    }
+  },
+];
+
+function getBadgeClass(category) {
+  return `badge-${category}`;
+}
+
+function getCategoryLabel(category) {
+  return { buttons: 'Buttons', gestures: 'Gestures', camera: 'Camera', settings: 'Settings', advanced: 'Advanced' }[category] || category;
+}
+
+function renderCards(filter = 'all') {
+  const grid = document.getElementById('cardGrid');
+  grid.innerHTML = '';
+  LESSONS.forEach((lesson, i) => {
+    const visible = filter === 'all' || lesson.category === filter;
+    const card = document.createElement('div');
+    card.className = 'card' + (visible ? '' : ' hidden');
+    card.style.animationDelay = `${i * 30}ms`;
+    card.dataset.id = lesson.id;
+    card.innerHTML = `
+      <span class="card-badge ${getBadgeClass(lesson.category)}">${getCategoryLabel(lesson.category)}</span>
+      <div class="card-icon">${lesson.icon}</div>
+      <div class="card-title">${lesson.title}</div>
+      <div class="card-teaser">${lesson.teaser}</div>
+      <div class="card-arrow">Learn more</div>
+    `;
+    card.addEventListener('click', () => openModal(lesson));
+    grid.appendChild(card);
+  });
+}
+
+// Filter pills
+document.getElementById('filterBar').addEventListener('click', e => {
+  const pill = e.target.closest('.filter-pill');
+  if (!pill) return;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+  const filter = pill.dataset.filter;
+  document.querySelectorAll('.card').forEach(card => {
+    const lesson = LESSONS.find(l => l.id === card.dataset.id);
+    if (filter === 'all' || lesson.category === filter) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+});
+
+function openModal(lesson) {
+  const content = lesson.content;
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-badge">
+      <span class="card-badge ${getBadgeClass(lesson.category)}">${getCategoryLabel(lesson.category)}</span>
+    </div>
+    <h2>${lesson.icon} ${lesson.title}</h2>
+    <p class="modal-summary">${content.summary}</p>
+    <p class="modal-steps-title">Step by step</p>
+    <ol class="modal-steps">
+      ${content.steps.map((s, i) => `
+        <li>
+          <span class="step-num">${i + 1}</span>
+          <span>${s}</span>
+        </li>`).join('')}
+    </ol>
+    <div class="modal-tips">
+      <h4>💡 Tips</h4>
+      <ul>${content.tips.map(t => `<li>${t}</li>`).join('')}</ul>
+    </div>
+    <div class="modal-protip">
+      <strong>⚡ Pro Tip</strong>
+      ${content.proTip}
+    </div>
+  `;
+  document.getElementById('modal').scrollTop = 0;
+  document.getElementById('modalBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalBackdrop').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// Initial render
+renderCards();
+  </script>
+</body>
+</html>
